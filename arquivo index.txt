@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Glam | Studio Luxo Hair & Nails</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            glow: '#ffd700'
+                        },
+                        purple: {
+                            glow: '#a855f7',
+                            dark: '#0f091c',
+                            card: '#160d29'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Luxury CSS -->
+    <style>
+        body {
+            background-color: #07040d;
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFF5C0 0%, #E6C668 30%, #D4AF37 70%, #997A15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-purple-gradient {
+            background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 50%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f59e0b 50%, #b45309 100%);
+        }
+
+        .bg-purple-gradient {
+            background: linear-gradient(135deg, #7e22ce 0%, #581c87 50%, #3b0764 100%);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(22, 13, 41, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 14px 40px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Hide Scrollbar for Horizontal Sliders */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glowing Effects */
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Continuous Blinking & Attention-Grabbing WhatsApp Animation */
+        @keyframes wa-pulse-blink {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8), 0 0 25px rgba(16, 185, 129, 0.6);
+            }
+            50% {
+                transform: scale(1.12);
+                box-shadow: 0 0 0 22px rgba(16, 185, 129, 0), 0 0 45px rgba(16, 185, 129, 0.9);
+            }
+        }
+
+        @keyframes wa-wiggle {
+            0%, 80%, 100% { transform: rotate(0deg); }
+            85% { transform: rotate(-14deg) scale(1.15); }
+            90% { transform: rotate(14deg) scale(1.15); }
+            95% { transform: rotate(-8deg) scale(1.1); }
+        }
+
+        .animate-wa-blink {
+            animation: wa-pulse-blink 1.4s infinite ease-in-out, wa-wiggle 3.5s infinite ease-in-out;
+        }
+
+        /* Interactive Before & After Drag Slider Styles */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-image-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        .ba-image-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .ba-image-before img {
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: linear-gradient(to bottom, #facc15, #a855f7, #facc15);
+            z-index: 20;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+        }
+        .ba-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #facc15;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+            font-size: 14px;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse Ring for Floating WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+
+        /* Netflix Hover Scaling Effect */
+        .netflix-card {
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+        }
+        .netflix-card:hover {
+            transform: scale(1.06) z-index(20);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-purple-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-700 via-gold-500 to-purple-400 p-[2px] flex items-center justify-center">
+                        <div class="w-full h-full bg-black rounded-full flex items-center justify-center">
+                            <i class="fa-solid me-0 fa-gem text-gold-500 group-hover:rotate-12 transition-transform duration-300"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold tracking-wider text-gold-gradient">AURA GLAM</span>
+                        <span class="text-[9px] uppercase tracking-[0.25em] text-purple-300 font-semibold">Hairstyling & Nails VIP</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#home" class="text-gray-300 hover:text-gold-400 transition-colors">Início</a>
+                    <a href="#servicos" class="text-gray-300 hover:text-gold-400 transition-colors">Serviços</a>
+                    <a href="#galeria" class="text-gray-300 hover:text-gold-400 transition-colors">Fotos Reais</a>
+                    <a href="#depoimentos" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 text-[10px] bg-red-600 text-white font-bold rounded">FLIX</span> Depoimentos
+                    </a>
+                    <a href="#agendamento" class="text-gray-300 hover:text-gold-400 transition-colors">Agendamento</a>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#agendamento" class="relative group overflow-hidden px-6 py-2.5 rounded-full font-semibold text-xs tracking-wider uppercase text-black bg-gold-gradient hover:shadow-[0_0_20px_rgba(234,179,8,0.5)] transition-all duration-300">
+                        <span class="relative z-10 flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check text-sm"></i> Agendar Horário
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-white focus:outline-none p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden md:hidden bg-purple-dark/95 border-b border-purple-800/50 px-6 py-6 transition-all duration-300">
+            <nav class="flex flex-col gap-4 text-base font-medium">
+                <a href="#home" class="mobile-link text-gray-200 hover:text-gold-400 py-1">Início</a>
+                <a href="#servicos" class="mobile-link text-gray-200 hover:text-gold-400 py-1">Serviços Exclusivos</a>
+                <a href="#galeria" class="mobile-link text-gray-200 hover:text-gold-400 py-1">Galeria de Resultados</a>
+                <a href="#depoimentos" class="mobile-link text-gray-200 hover:text-gold-400 py-1 flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 text-[10px] bg-red-600 text-white font-bold rounded">FLIX</span> StudioFlix (Depoimentos)
+                </a>
+                <a href="#agendamento" class="mobile-link text-gray-200 hover:text-gold-400 py-1">Agendar pelo WhatsApp</a>
+                <a href="#agendamento" class="mt-2 text-center w-full py-3 rounded-xl bg-gold-gradient text-black font-bold uppercase tracking-wider text-xs">
+                    Agendar Agora
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
+        <!-- Glowing Background Orbs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-gold-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 left-10 w-[250px] h-[250px] bg-purple-900/30 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- Subtle Grid Pattern Background -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f133815_1px,transparent_1px),linear-gradient(to_bottom,#1f133815_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    
+                    <!-- Premium Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest animate-pulse">
+                        <i class="fa-solid fa-sparkles text-gold-400"></i>
+                        <span>Experiência Beauty Premium em Cada Detalhe</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15]">
+                        Sua beleza elevada ao nível <span class="text-gold-gradient block sm:inline">Sublime & Extraordinário</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Especialistas renomadas em <strong class="text-white">Mechas de Alta Costura, Tratametos Capilares & Nail Art Escultural</strong>. Transformamos a sua autoestima com técnica, precisão e o luxo que você merece.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#agendamento" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-gradient text-black font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Agendar pelo WhatsApp
+                        </a>
+                        <a href="#galeria" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card text-white hover:text-gold-400 font-semibold text-sm tracking-wider border border-purple-500/30 hover:border-gold-500/50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-images text-purple-400"></i> Ver Fotos Reais
+                        </a>
+                    </div>
+
+                    <!-- Stats / Social Proof -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-purple-900/40 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient">+4.800</p>
+                            <p class="text-xs text-gray-400">Clientes Atendidas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-purple-gradient">4.9 ★</p>
+                            <p class="text-xs text-gray-400">Avaliação Google</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient">100%</p>
+                            <p class="text-xs text-gray-400">Produtos VIP Importados</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Hero Image Stack -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Background Glow Behind Image -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-purple-600 to-gold-500 rounded-3xl blur-xl opacity-60 animate-pulse"></div>
+                        
+                        <!-- Main Image Container -->
+                        <div class="relative rounded-3xl overflow-hidden border border-gold-500/30 shadow-2xl bg-black">
+                            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Salão de Beleza Luxo Cabelos e Unhas" 
+                                 class="w-full h-[480px] object-cover object-center scale-105 hover:scale-100 transition-transform duration-700">
+                            
+                            <!-- Floating Badge Bottom -->
+                            <div class="absolute bottom-4 left-4 right-4 glass-card p-4 rounded-2xl flex items-center justify-between border-purple-500/40">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/40">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Agenda Aberta para Hoje</p>
+                                        <p class="text-[11px] text-gray-300">Horários limitados disponíveis</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-purple-600/50 rounded-full text-[10px] text-purple-200 uppercase font-semibold border border-purple-400/30">VIP Studio</span>
+                            </div>
+                        </div>
+
+                        <!-- Top Floating Badge -->
+                        <div class="absolute -top-6 -right-6 glass-card p-3 rounded-2xl border-gold-500/40 shadow-xl hidden sm:flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-gold-gradient text-black flex items-center justify-center font-bold text-sm">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-white">Unhas & Hair Studio</p>
+                                <p class="text-[10px] text-gold-400">Top 1 da Região</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicos" class="py-20 relative bg-black/60 border-t border-purple-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal-on-scroll">
+                <span class="text-xs font-bold text-gold-400 uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20">Menu Exclusivo</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Nossos Serviços de <span class="text-gold-gradient">Alta Categoria</span></h2>
+                <p class="text-gray-400 text-sm sm:text-base">Projetados para transformar e realçar sua beleza natural com produtos importados das melhores marcas globais.</p>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Mechas & Loiros -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 rounded-2xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Mechas & Blonding" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-black/80 text-gold-400 border border-gold-500/30">Destaque</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white font-serif group-hover:text-gold-400 transition-colors">Mechas & Blonding VIP</h3>
+                            <span class="text-gold-gradient font-bold text-lg">A partir R$ 380</span>
+                        </div>
+                        <p class="text-gray-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            Técnicas personalizadas de morena iluminada, loiro platinado ou balayage com proteção capilar de alta definição.
+                        </p>
+                        <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Avaliação de mecha gratuita</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Reconstrução pós-química incluída</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Finalização com escova modelada</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Mechas & Blonding VIP')" class="w-full py-3 rounded-xl bg-purple-900/40 hover:bg-gold-gradient text-purple-200 hover:text-black border border-purple-500/30 hover:border-gold-500 font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calendar-plus"></i> Agendar Este Serviço
+                    </button>
+                </div>
+
+                <!-- Service 2: Unhas em Gel & Nail Art -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 rounded-2xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Unhas de Gel e Nail Art" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-black/80 text-purple-300 border border-purple-500/30">Queridinho</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white font-serif group-hover:text-gold-400 transition-colors">Alongamento Gel & Nail Art</h3>
+                            <span class="text-gold-gradient font-bold text-lg">A partir R$ 160</span>
+                        </div>
+                        <p class="text-gray-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            Aplicações em fibra de vidro ou gel moldado com acabamento natural, curvatura C perfeita e encapsuladas exclusivas.
+                        </p>
+                        <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Alta durabilidade (30+ dias)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Cutilagem russa sem dor</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Designs e folha de ouro inclusos</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Alongamento Gel & Nail Art')" class="w-full py-3 rounded-xl bg-purple-900/40 hover:bg-gold-gradient text-purple-200 hover:text-black border border-purple-500/30 hover:border-gold-500 font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calendar-plus"></i> Agendar Este Serviço
+                    </button>
+                </div>
+
+                <!-- Service 3: Cronograma & Cauterização Luxo -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 rounded-2xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=80" alt="Tratamentos Capilares" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white font-serif group-hover:text-gold-400 transition-colors">Spa Capilar & Cauterização</h3>
+                            <span class="text-gold-gradient font-bold text-lg">A partir R$ 190</span>
+                        </div>
+                        <p class="text-gray-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            Recuperação profunda para fios danificados, alinhamento térmico orgânico, nutrição e brilho espelhado inigualável.
+                        </p>
+                        <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Diagnóstico capilar com microcâmera</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Produtos Kérastase & L'Oréal Pro</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Massagem relaxante no lavatório</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Spa Capilar & Cauterização')" class="w-full py-3 rounded-xl bg-purple-900/40 hover:bg-gold-gradient text-purple-200 hover:text-black border border-purple-500/30 hover:border-gold-500 font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calendar-plus"></i> Agendar Este Serviço
+                    </button>
+                </div>
+
+                <!-- Service 4: Combo Glamour Queen -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group lg:col-span-3 border-gold-500/40 bg-gradient-to-r from-purple-dark via-purple-950 to-black">
+                    <div class="grid lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-4">
+                            <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Combo Completo" class="w-full h-52 object-cover rounded-2xl border border-gold-500/20">
+                        </div>
+                        <div class="lg:col-span-8 space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold border border-gold-500/40">
+                                <i class="fa-solid fa-crown text-gold-400"></i> Combo Mais Desejado
+                            </div>
+                            <h3 class="text-2xl font-bold font-serif text-white">Combo VIP Queen: Cabelo + Unhas + Make</h3>
+                            <p class="text-gray-300 text-sm">Escova modelada + Penteado leve + Mão e Pé completos com Esmaltação em Gel + Maquiagem Social de Alta Fixação.</p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <span class="text-2xl font-bold text-gold-gradient">R$ 390 <span class="text-xs text-gray-400 line-through">R$ 520</span></span>
+                                <button onclick="openBookingModal('Combo VIP Queen')" class="px-8 py-3 rounded-full bg-gold-gradient text-black font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all">
+                                    Garantir Oferta do Combo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BEFORE & AFTER TRANSFORMATION SECTION -->
+    <section class="py-16 relative bg-purple-950/20 border-t border-purple-900/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal-on-scroll">
+                <span class="text-xs font-bold text-gold-400 uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">
+                    <i class="fa-solid fa-sliders text-gold-400 mr-1"></i> Arraste e Interaja
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">Transformações <span class="text-gold-gradient">Antes & Depois</span></h2>
+                <p class="text-gray-300 text-xs sm:text-sm">Deslize o marcador central para visualizar a transformação real produzida no nosso estúdio.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <!-- Hair Before/After -->
+                <div class="glass-card p-4 rounded-3xl border border-purple-500/30 reveal-on-scroll">
+                    <div class="flex items-center justify-between mb-3 px-2">
+                        <span class="text-xs font-bold text-purple-300 uppercase"><i class="fa-solid fa-wand-magic-sparkles text-gold-400 mr-1"></i> Mechas Blonding Luxo</span>
+                        <span class="text-[11px] text-gray-400">↔ Arraste para comparar</span>
+                    </div>
+                    <div id="baHair" class="ba-container h-[350px] w-full border border-gold-500/20">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80" alt="Depois - Cabelo Iluminado" class="ba-image-after">
+                        <div class="ba-image-before">
+                            <img id="baHairBeforeImg" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=80" alt="Antes - Cabelo Escuro">
+                        </div>
+                        <div class="ba-handle">
+                            <div class="ba-button">
+                                <i class="fa-solid fa-left-right"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-black/80 text-white text-[10px] font-bold border border-white/20">ANTES</span>
+                        <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-gold-gradient text-black text-[10px] font-bold">DEPOIS VIP</span>
+                    </div>
+                </div>
+
+                <!-- Nails Before/After -->
+                <div class="glass-card p-4 rounded-3xl border border-purple-500/30 reveal-on-scroll">
+                    <div class="flex items-center justify-between mb-3 px-2">
+                        <span class="text-xs font-bold text-purple-300 uppercase"><i class="fa-solid fa-gem text-gold-400 mr-1"></i> Alongamento em Gel Escultural</span>
+                        <span class="text-[11px] text-gray-400">↔ Arraste para comparar</span>
+                    </div>
+                    <div id="baNails" class="ba-container h-[350px] w-full border border-gold-500/20">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=80" alt="Depois - Unhas de Gel" class="ba-image-after">
+                        <div class="ba-image-before">
+                            <img id="baNailsBeforeImg" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=80" alt="Antes - Unhas Simples">
+                        </div>
+                        <div class="ba-handle">
+                            <div class="ba-button">
+                                <i class="fa-solid fa-left-right"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-black/80 text-white text-[10px] font-bold border border-white/20">ANTES</span>
+                        <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-gold-gradient text-black text-[10px] font-bold">DEPOIS VIP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION (FOTOS REAIS DE CABELOS E UNHAS) -->
+    <section id="galeria" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-widest px-3 py-1 rounded-full bg-purple-900/30 border border-purple-500/30">Sem Filtros Enganosos</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-2">Fotos Reais do <span class="text-gold-gradient">Nosso Studio</span></h2>
+                    <p class="text-gray-400 text-sm mt-1">Veja os resultados autênticos produzidos diariamente em nossas clientes.</p>
+                </div>
+
+                <!-- Gallery Category Tabs -->
+                <div class="flex flex-wrap gap-2 bg-purple-950/60 p-1.5 rounded-2xl border border-purple-800/40">
+                    <button onclick="filterGallery('todos')" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-gold-gradient text-black" data-tab="todos">Todas</button>
+                    <button onclick="filterGallery('cabelos')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition-all" data-tab="cabelos">Cabelos & Mechas</button>
+                    <button onclick="filterGallery('unhas')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition-all" data-tab="unhas">Unhas em Gel</button>
+                </div>
+            </div>
+
+            <!-- Photos Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                
+                <!-- Photo 1 - Hair -->
+                <div class="gallery-item cabelos glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80', 'Loiro Dourado Iluminado')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Loiro Dourado Iluminado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-gold-400 text-xs font-semibold uppercase">Mechas & Cor</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Loiro Perolado de Alta Definição</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 2 - Nails -->
+                <div class="gallery-item unhas glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80', 'Alongamento em Gel com Detalhe Ouro')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Unhas de Gel Ouro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-purple-300 text-xs font-semibold uppercase">Nail Art Luxo</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Gel Moldado com Folha de Ouro</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 3 - Hair -->
+                <div class="gallery-item cabelos glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80', 'Corte e Penteado Modelado')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Morena Iluminada" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-gold-400 text-xs font-semibold uppercase">Morena Iluminada</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Tom Avelã e Escova Glamour</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 4 - Nails -->
+                <div class="gallery-item unhas glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=80', 'Esmaltação Roxa & Minimalista')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" alt="Unhas Roxas Elegantes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-purple-300 text-xs font-semibold uppercase">Design Minimalista</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Roxo Velvet em Gel</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 5 - Hair -->
+                <div class="gallery-item cabelos glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=80', 'Cauterização com Brilho Espelhado')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=80" alt="Brilho Espelhado Hair" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-gold-400 text-xs font-semibold uppercase">Tratamento Intenso</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Tratamento Espelhado Glow</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 6 - Nails -->
+                <div class="gallery-item unhas glass-card rounded-2xl overflow-hidden group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=80', 'Francesinha Nude Luxo')">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Francesinha Nude Luxo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-purple-300 text-xs font-semibold uppercase">Classico Moderno</span>
+                            <h4 class="text-white font-serif font-bold text-lg">Francesinha Sorriso Perfeita</h4>
+                            <p class="text-gray-300 text-xs mt-1"><i class="fa-solid fa-expand text-gold-400"></i> Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NETFLIX STYLE TESTIMONIALS (STUDIOFLIX) -->
+    <section id="depoimentos" class="py-20 relative bg-black/80 border-t border-purple-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Netflix Header Branding -->
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-600 text-white font-black text-xl px-3 py-1 rounded tracking-tighter shadow-lg shadow-red-900/40">STUDIOFLIX</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Depoimentos Reais de Clientes VIP</h3>
+                </div>
+                <div class="hidden sm:flex items-center gap-2">
+                    <button onclick="scrollNetflix(-320)" class="w-10 h-10 rounded-full glass-card hover:bg-purple-600/40 text-white flex items-center justify-center border border-purple-500/30 transition-all">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollNetflix(320)" class="w-10 h-10 rounded-full glass-card hover:bg-purple-600/40 text-white flex items-center justify-center border border-purple-500/30 transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Netflix Sub-headline -->
+            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-fire text-red-500"></i> Em Alta #1 em Transformações & Satisfação
+            </p>
+
+            <!-- Horizontal Netflix Carousel Container -->
+            <div id="netflixContainer" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-8 pt-2">
+                
+                <!-- Netflix Card 1 -->
+                <div class="netflix-card flex-none w-[280px] sm:w-[320px] glass-card rounded-2xl overflow-hidden border border-purple-800/40 relative group cursor-pointer" onclick="openTestimonialModal('Fernanda Lima', 'Transformação de Mechas', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80', 'Eu estava morrendo de medo de clarear meu cabelo por conta dos danos, mas a equipe do Aura Glam fez um milagre! O loiro ficou perolado exatamente como pedi e super saudável. Além disso, as unhas em gel duraram mais de 35 dias intactas!')">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Fernanda Lima" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">TOP 10</span>
+                        
+                        <!-- Play Hover Icon -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-gold-gradient text-black flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 text-xs font-bold">5.0 ★★★★★</span>
+                            <span class="text-[10px] text-gray-400">Há 2 dias</span>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Fernanda Lima</h4>
+                        <p class="text-purple-300 text-xs font-medium">Loiro Perolado & Unhas em Gel</p>
+                        <p class="text-gray-300 text-xs line-clamp-3 italic">"A equipe do Aura Glam fez um milagre no meu cabelo! O loiro ficou perolado e super saudável..."</p>
+                        <div class="pt-2 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-purple-900/60 text-[10px] text-purple-200 border border-purple-500/30">Cliente VIP</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-[10px] text-emerald-300 border border-emerald-500/30">Verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Netflix Card 2 -->
+                <div class="netflix-card flex-none w-[280px] sm:w-[320px] glass-card rounded-2xl overflow-hidden border border-purple-800/40 relative group cursor-pointer" onclick="openTestimonialModal('Camila Rocha', 'Nail Art Escultural', 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80', 'Faço unhas em gel há 4 anos e NUNCA vi um acabamento tão natural e uma cutilagem tão perfeita. A atenção aos detalhes e o atendimento com espumante tornam a experiência inesquecível!')">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Camila Rocha" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-purple-700 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">MAIS VOTADO</span>
+                        
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-gold-gradient text-black flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 text-xs font-bold">5.0 ★★★★★</span>
+                            <span class="text-[10px] text-gray-400">Há 5 dias</span>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Camila Rocha</h4>
+                        <p class="text-purple-300 text-xs font-medium">Alongamento em Gel Moldado</p>
+                        <p class="text-gray-300 text-xs line-clamp-3 italic">"NUNCA vi um acabamento tão natural e uma cutilagem tão perfeita. Atendimento inesquecível..."</p>
+                        <div class="pt-2 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-purple-900/60 text-[10px] text-purple-200 border border-purple-500/30">Cliente Fiel</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-[10px] text-emerald-300 border border-emerald-500/30">Verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Netflix Card 3 -->
+                <div class="netflix-card flex-none w-[280px] sm:w-[320px] glass-card rounded-2xl overflow-hidden border border-purple-800/40 relative group cursor-pointer" onclick="openTestimonialModal('Juliana Martins', 'Morena Iluminada & Spa', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80', 'O melhor salão da cidade sem dúvidas! O ambiente é extremamente cheiroso, elegante e as profissionais entendem exatamente o que combina com o nosso formato de rosto. Saí de lá me sentindo uma rainha.')">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Juliana Martins" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-gold-600 text-black font-bold text-[10px] px-2 py-0.5 rounded uppercase">RECOMENDADO</span>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-gold-gradient text-black flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 text-xs font-bold">5.0 ★★★★★</span>
+                            <span class="text-[10px] text-gray-400">Há 1 semana</span>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Juliana Martins</h4>
+                        <p class="text-purple-300 text-xs font-medium">Morena Iluminada Avelã</p>
+                        <p class="text-gray-300 text-xs line-clamp-3 italic">"O melhor salão da cidade sem dúvidas! O ambiente é extremamente cheiroso e elegante..."</p>
+                        <div class="pt-2 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-purple-900/60 text-[10px] text-purple-200 border border-purple-500/30">Cliente VIP</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-[10px] text-emerald-300 border border-emerald-500/30">Verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Netflix Card 4 -->
+                <div class="netflix-card flex-none w-[280px] sm:w-[320px] glass-card rounded-2xl overflow-hidden border border-purple-800/40 relative group cursor-pointer" onclick="openTestimonialModal('Patrícia Silveira', 'Combo Noiva & Festas', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80', 'Fiz meu dia de noiva com elas e foi impecável. A maquiagem durou a festa inteira até de madrugada sem craquelar, e meu penteado ficou firme sem parecer pesado. Gratidão total!')">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Patrícia Silveira" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">NOIVA VIP</span>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-gold-gradient text-black flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 text-xs font-bold">5.0 ★★★★★</span>
+                            <span class="text-[10px] text-gray-400">Há 2 semanas</span>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Patrícia Silveira</h4>
+                        <p class="text-purple-300 text-xs font-medium">Dia de Noiva & Glam</p>
+                        <p class="text-gray-300 text-xs line-clamp-3 italic">"Fiz meu dia de noiva com elas e foi impecável. A maquiagem durou a festa inteira..."</p>
+                        <div class="pt-2 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-purple-900/60 text-[10px] text-purple-200 border border-purple-500/30">Noiva</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-[10px] text-emerald-300 border border-emerald-500/30">Verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION (INTEGRADO COM WHATSAPP) -->
+    <section id="agendamento" class="py-20 relative bg-gradient-to-b from-black via-purple-dark to-black">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-xs font-bold text-gold-400 uppercase tracking-widest px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30">Agendamento Online Instantâneo</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Reserve Seu Horário <span class="text-gold-gradient">VIP</span></h2>
+                <p class="text-gray-300 text-sm sm:text-base">Preencha os dados abaixo e seu pedido será direcionado diretamente para nossa atendente no WhatsApp com horário pré-reservado.</p>
+            </div>
+
+            <!-- Main Interactive Form Box -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/30 shadow-[0_0_50px_rgba(124,58,237,0.15)]">
+                <form id="bookingForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Client Name -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Seu Nome Completo *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <input type="text" id="clientName" required placeholder="Ex: Maria Silva" 
+                                       class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/60 border border-purple-800/60 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Seu WhatsApp *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                                <input type="tel" id="clientPhone" required placeholder="(11) 99999-9999" 
+                                       class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/60 border border-purple-800/60 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Select Service -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Escolha o Serviço *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-solid fa-scissors"></i>
+                                </span>
+                                <select id="serviceSelect" required class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/90 border border-purple-800/60 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                                    <option value="" disabled selected>Selecione um serviço...</option>
+                                    <option value="Mechas & Blonding VIP (a partir R$ 380)">Mechas & Blonding VIP (a partir R$ 380)</option>
+                                    <option value="Alongamento Gel & Nail Art (a partir R$ 160)">Alongamento Gel & Nail Art (a partir R$ 160)</option>
+                                    <option value="Spa Capilar & Cauterização (a partir R$ 190)">Spa Capilar & Cauterização (a partir R$ 190)</option>
+                                    <option value="Combo VIP Queen (R$ 390)">Combo VIP Queen - Cabelo + Unhas + Make (R$ 390)</option>
+                                    <option value="Manicure & Pedicure Simples (R$ 90)">Manicure & Pedicure Simples (R$ 90)</option>
+                                    <option value="Corte + Escova Modelada (R$ 130)">Corte + Escova Modelada (R$ 130)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Professional Choice -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Profissional Preferida</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-solid fa-star"></i>
+                                </span>
+                                <select id="proSelect" class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/90 border border-purple-800/60 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                                    <option value="Qualquer Profissional Disponível">Sem preferência (Primeira disponível)</option>
+                                    <option value="Especialista Amanda (Master Hairstylist)">Amanda (Master Hair Specialist)</option>
+                                    <option value="Especialista Beatriz (Nail Designer Lead)">Beatriz (Nail Art Escultural)</option>
+                                    <option value="Especialista Carol (Colorista)">Carol (Colorista & Blondes)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Preferred Date -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Data Desejada *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" id="bookingDate" required class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/60 border border-purple-800/60 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Preferred Time -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Horário Preferencial *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                                    <i class="fa-regular fa-clock"></i>
+                                </span>
+                                <select id="bookingTime" required class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-black/90 border border-purple-800/60 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm">
+                                    <option value="" disabled selected>Escolha o horário...</option>
+                                    <option value="09:00">09:00 (Manhã)</option>
+                                    <option value="11:00">11:00 (Manhã)</option>
+                                    <option value="14:00">14:00 (Tarde)</option>
+                                    <option value="16:00">16:00 (Tarde)</option>
+                                    <option value="18:00">18:00 (Final da Tarde)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Observations -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Observações / Preferências de Estilo</label>
+                        <textarea id="bookingNotes" rows="3" placeholder="Ex: Cabelo já possui tintura preta / Quero formato de unha amendoadas com brilho..." 
+                                  class="w-full px-4 py-3 rounded-xl bg-black/60 border border-purple-800/60 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gold-gradient hover:opacity-95 text-black font-extrabold text-sm uppercase tracking-wider shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:shadow-[0_0_40px_rgba(212,175,55,0.7)] hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Enviar Agendamento via WhatsApp
+                    </button>
+
+                    <p class="text-center text-[11px] text-gray-400">
+                        <i class="fa-solid fa-lock text-purple-400"></i> Seus dados estão seguros. Ao clicar, você será redirecionada para a conversa oficial do studio.
+                    </p>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-purple-900/40 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gold-gradient p-[2px] flex items-center justify-center">
+                            <div class="w-full h-full bg-black rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-gem text-gold-500 text-xs"></i>
+                            </div>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-gold-gradient">AURA GLAM</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Referência absoluta em transformação feminina, tratamentos capilares de luxo e nail art avançada.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-gray-300 hover:text-gold-400 border border-purple-500/30 transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-gray-300 hover:text-gold-400 border border-purple-500/30 transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-gray-300 hover:text-gold-400 border border-purple-500/30 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-2">Navegação</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-gold-400 transition-colors">Serviços & Preços</a></li>
+                        <li><a href="#galeria" class="hover:text-gold-400 transition-colors">Galeria de Resultados</a></li>
+                        <li><a href="#depoimentos" class="hover:text-gold-400 transition-colors">Depoimentos StudioFlix</a></li>
+                        <li><a href="#agendamento" class="hover:text-gold-400 transition-colors">Agendamento Direct</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Opening Hours -->
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-purple-500 pl-2">Horário de Atendimento</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li class="flex justify-between"><span>Terça a Sexta:</span> <span class="text-white font-semibold">09:00 - 19:00</span></li>
+                        <li class="flex justify-between"><span>Sábado:</span> <span class="text-gold-400 font-semibold">08:00 - 20:00</span></li>
+                        <li class="flex justify-between"><span>Domingo e Segunda:</span> <span class="text-red-400">Fechado</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Location -->
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-2">Localização VIP</h4>
+                    <p class="text-xs text-gray-400 mb-2">Av. das Américas, 1000 - Barra da Tijuca, Rio de Janeiro - RJ</p>
+                    <p class="text-xs text-purple-300"><i class="fa-solid fa-car text-gold-400 mr-1"></i> Valet & Estacionamento no local</p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-purple-900/30 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-gray-400 gap-4">
+                <p>© 2026 Aura Glam Beauty Studio. Todos os direitos reservados.</p>
+                <p class="flex items-center gap-1">Desenvolvido com <i class="fa-solid fa-heart text-purple-500"></i> Padrão Luxo Superior</p>
+            </div>
+    <!-- FLOATING WHATSAPP BUTTON WITH PULSE, BLINK & POPUP -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        
+        <!-- Interactive WhatsApp Chat Popup Bubble -->
+        <div id="waBubble" class="hidden glass-card p-4 rounded-2xl border border-emerald-500/40 max-w-xs shadow-2xl transition-all duration-300">
+            <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Atendente" class="w-8 h-8 rounded-full object-cover">
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border border-black animate-ping"></span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-white">Recepção Aura Glam</p>
+                        <p class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Online Agora</p>
+                    </div>
+                </div>
+                <button onclick="toggleWaBubble()" class="text-gray-400 hover:text-white text-xs p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-300 bg-black/50 p-2.5 rounded-xl border border-purple-900/40 leading-relaxed">
+                Olá, maravilhosa! ✨ Temos apenas <strong>3 horários VIPs</strong> para esta semana! Deseja garantir o seu agora?
+            </p>
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20esta%20semana." 
+               target="_blank" 
+               class="mt-3 text-center block w-full py-2.5 bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-black font-extrabold text-xs rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> Iniciar Conversa no WhatsApp
+            </a>
+        </div>
+
+        <!-- Main Trigger Blinking Button -->
+        <div class="relative group">
+            <div class="absolute -inset-2 bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-300 rounded-full blur-md opacity-80 animate-wa-blink"></div>
+            
+            <a href="javascript:void(0)" onclick="toggleWaBubble()" id="waFloatingBtn" 
+               class="relative w-16 h-16 bg-gradient-to-tr from-emerald-600 via-emerald-500 to-green-400 text-white rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.8)] hover:scale-110 transition-transform duration-300 animate-wa-blink cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-3.5xl"></i>
+                
+                <!-- Notification Badge with Pulse -->
+                <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-black animate-bounce shadow-md">1</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-2xl hover:text-gold-400 transition-colors">
+                <i class="fa-solid fa-xmark"></i> Fechar
+            </button>
+            <img id="lightboxImg" src="" alt="Ampliado" class="max-w-full max-h-[80vh] rounded-2xl border border-gold-500/30 object-contain shadow-2xl">
+            <p id="lightboxCaption" class="text-gold-gradient font-serif font-bold text-lg mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- NETFLIX TESTIMONIAL MODAL -->
+    <div id="testimonialModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="relative max-w-lg w-full glass-card p-6 rounded-3xl border border-gold-500/40">
+            <button onclick="closeTestimonialModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="flex items-center gap-4 mb-4">
+                <img id="modalAvatar" src="" alt="" class="w-16 h-16 rounded-full object-cover border-2 border-gold-500">
+                <div>
+                    <h3 id="modalName" class="text-xl font-bold text-white font-serif"></h3>
+                    <p id="modalService" class="text-xs text-purple-300"></p>
+                    <div class="text-gold-400 text-xs mt-1">★★★★★ (5.0 / 5.0)</div>
+                </div>
+            </div>
+            <div class="bg-black/60 p-4 rounded-2xl border border-purple-900/40 mb-6">
+                <i class="fa-solid fa-quote-left text-gold-500 text-lg mb-2 block"></i>
+                <p id="modalQuote" class="text-gray-200 text-sm leading-relaxed italic"></p>
+            </div>
+            <button onclick="closeTestimonialModal(); openBookingModal('Atendimento VIP')" class="w-full py-3 rounded-xl bg-gold-gradient text-black font-bold uppercase text-xs tracking-wider">
+                Quero o Mesmo Resultado! Agendar Agora
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // WhatsApp Configuration Number
+        const WHATSAPP_NUMBER = "5511999999999";
+
+        // Mobile Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+        });
+
+        // Close drawer on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+            });
+        });
+
+        // Toggle Floating WhatsApp Bubble
+        function toggleWaBubble() {
+            const bubble = document.getElementById('waBubble');
+            bubble.classList.toggle('hidden');
+        }
+
+        // Auto-show WhatsApp Popup Bubble after 4 seconds to attract attention
+        setTimeout(() => {
+            const bubble = document.getElementById('waBubble');
+            if (bubble && bubble.classList.contains('hidden')) {
+                bubble.classList.remove('hidden');
+            }
+        }, 4000);
+
+        // Interactive Before/After Drag Slider Implementation
+        function initBeforeAfterSlider(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const before = container.querySelector('.ba-image-before');
+            const beforeImg = before.querySelector('img');
+            const handle = container.querySelector('.ba-handle');
+            let isDragging = false;
+
+            function updateSliderPosition(x) {
+                const rect = container.getBoundingClientRect();
+                let position = ((x - rect.left) / rect.width) * 100;
+                if (position < 0) position = 0;
+                if (position > 100) position = 100;
+
+                before.style.width = position + '%';
+                handle.style.left = position + '%';
+                beforeImg.style.width = rect.width + 'px';
+            }
+
+            // Sync width on window resize
+            window.addEventListener('resize', () => {
+                const rect = container.getBoundingClientRect();
+                beforeImg.style.width = rect.width + 'px';
+            });
+            beforeImg.style.width = container.getBoundingClientRect().width + 'px';
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateSliderPosition(e.clientX);
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) updateSliderPosition(e.clientX);
+            });
+
+            // Touch events for mobile interaction
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                updateSliderPosition(e.touches[0].clientX);
+            });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            window.addEventListener('touchmove', (e) => {
+                if (isDragging) updateSliderPosition(e.touches[0].clientX);
+            });
+        }
+
+        // 3D Card Interactive Tilt Micro-interaction
+        function initCardTilt() {
+            const cards = document.querySelectorAll('.glass-card-hover, .netflix-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const rotateX = (-y / rect.height) * 10;
+                    const rotateY = (x / rect.width) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                });
+            });
+        }
+
+        // Scroll Reveal Intersection Observer
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        // Gallery Filter Tabs
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(tab => {
+                if(tab.getAttribute('data-tab') === category) {
+                    tab.classList.add('bg-gold-gradient', 'text-black');
+                    tab.classList.remove('text-gray-300');
+                } else {
+                    tab.classList.remove('bg-gold-gradient', 'text-black');
+                    tab.classList.add('text-gray-300');
+                }
+            });
+
+            items.forEach(item => {
+                if (category === 'todos' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Lightbox Functions
+        function openLightbox(imgUrl, caption) {
+            document.getElementById('lightboxImg').src = imgUrl;
+            document.getElementById('lightboxCaption').innerText = caption;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        // Netflix Horizontal Scroll
+        function scrollNetflix(amount) {
+            const container = document.getElementById('netflixContainer');
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        // Testimonial Modal Functions
+        function openTestimonialModal(name, service, avatar, quote) {
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalService').innerText = service;
+            document.getElementById('modalAvatar').src = avatar;
+            document.getElementById('modalQuote').innerText = quote;
+            document.getElementById('testimonialModal').classList.remove('hidden');
+        }
+
+        function closeTestimonialModal() {
+            document.getElementById('testimonialModal').classList.add('hidden');
+        }
+
+        // Quick Booking Trigger for Service Buttons
+        function openBookingModal(serviceName) {
+            const serviceSelect = document.getElementById('serviceSelect');
+            if (serviceSelect) {
+                for (let i = 0; i < serviceSelect.options.length; i++) {
+                    if (serviceSelect.options[i].value.includes(serviceName)) {
+                        serviceSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Submission to WhatsApp
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const service = document.getElementById('serviceSelect').value;
+            const pro = document.getElementById('proSelect').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const notes = document.getElementById('bookingNotes').value || 'Nenhuma';
+
+            // Format date to BR format DD/MM/YYYY
+            const formattedDate = date.split('-').reverse().join('/');
+
+            // Construct WhatsApp Message
+            const message = `✨ *SOLICITAÇÃO DE AGENDAMENTO VIP - AURA GLAM* ✨%0A%0A` +
+                `👤 *Cliente:* ${encodeURIComponent(name)}%0A` +
+                `📱 *Telefone:* ${encodeURIComponent(phone)}%0A` +
+                `💇‍♀️ *Serviço:* ${encodeURIComponent(service)}%0A` +
+                `⭐ *Profissional:* ${encodeURIComponent(pro)}%0A` +
+                `📅 *Data Pretendida:* ${formattedDate}%0A` +
+                `⏰ *Horário:* ${time}%0A` +
+                `📝 *Observações:* ${encodeURIComponent(notes)}%0A%0A` +
+                ` Aguardo a confirmação da disponibilidade!`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+            // Open WhatsApp Link directly
+            window.open(waUrl, '_blank');
+        }
+
+        // Initialize features on load
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            const bookingDateInput = document.getElementById('bookingDate');
+            if (bookingDateInput) {
+                bookingDateInput.setAttribute('min', today);
+            }
+
+            // Initialize interactive elements
+            initBeforeAfterSlider('baHair');
+            initBeforeAfterSlider('baNails');
+            initCardTilt();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
